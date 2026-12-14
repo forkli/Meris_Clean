@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { BeforeAfter } from "@/components/BeforeAfter";
+import { MixGuide } from "@/components/MixGuide";
 import { ProductBuy, ProductGallery } from "@/components/ProductBuy";
 import { ShelfItem } from "@/components/ShelfItem";
 import { SurfaceArt } from "@/components/SurfaceArt";
@@ -10,7 +11,7 @@ import { UsageSteps } from "@/components/UsageSteps";
 import { getProduct, getProducts, getSettings } from "@/lib/catalog";
 import { toCard } from "@/lib/cards";
 import { imageUrl, sellable, surfaceName } from "@/lib/shared";
-import { BEFORE_AFTER, usageSteps } from "@/lib/usage";
+import { BEFORE_AFTER, mixGuide, usageSteps } from "@/lib/usage";
 
 type Params = Promise<{ slug: string }>;
 
@@ -41,6 +42,7 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
     .map((v) => ({ id: v.id, label: v.label, price: v.price, compare_at_price: v.compare_at_price, sellable: sellable(v) }));
 
   const steps = usageSteps(p.usage);
+  const mix = steps ? null : mixGuide(p.usage);
   const photos = BEFORE_AFTER[p.slug];
   // Fotoğraf gelene kadar kaydırıcı yalnızca yerel geliştirmede, örnek çizimle görünür.
   const demoSlider = !photos && !!steps && process.env.NODE_ENV !== "production";
@@ -77,7 +79,7 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
                 <div className="body">{p.description.split(/\n\n+/).map((para, i) => <p key={i}>{para}</p>)}</div>
               </details>
             )}
-            {p.usage && !steps && (
+            {p.usage && !steps && !mix && (
               <details>
                 <summary>Nasıl kullanılır?</summary>
                 <div className="body"><p>{p.usage}</p></div>
@@ -107,11 +109,11 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
         </div>
       </div>
 
-      {steps && (
+      {(steps || mix) && (
         <section className="band-tight" aria-labelledby="kullanim-baslik">
           <div className="wrap">
             <div className="band-head"><h2 id="kullanim-baslik">Nasıl kullanılır?</h2></div>
-            <UsageSteps steps={steps} />
+            {steps ? <UsageSteps steps={steps} /> : mix && <MixGuide cases={mix} />}
           </div>
         </section>
       )}
