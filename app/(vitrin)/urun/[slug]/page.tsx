@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { ProductBuy, ProductGallery } from "@/components/ProductBuy";
 import { ShelfItem } from "@/components/ShelfItem";
+import { SurfaceArt } from "@/components/SurfaceArt";
+import { UsageSteps } from "@/components/UsageSteps";
 import { getProduct, getProducts, getSettings } from "@/lib/catalog";
 import { toCard } from "@/lib/cards";
 import { imageUrl, sellable, surfaceName } from "@/lib/shared";
+import { BEFORE_AFTER, usageSteps } from "@/lib/usage";
 
 type Params = Promise<{ slug: string }>;
 
@@ -34,6 +39,11 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
   const variants = p.variants
     .filter((v) => v.price > 0)
     .map((v) => ({ id: v.id, label: v.label, price: v.price, compare_at_price: v.compare_at_price, sellable: sellable(v) }));
+
+  const steps = usageSteps(p.usage);
+  const photos = BEFORE_AFTER[p.slug];
+  // Fotoğraf gelene kadar kaydırıcı yalnızca yerel geliştirmede, örnek çizimle görünür.
+  const demoSlider = !photos && !!steps && process.env.NODE_ENV !== "production";
 
   const minPrice = Math.min(...variants.filter((v) => v.sellable).map((v) => v.price));
   const jsonLd = {
@@ -67,7 +77,7 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
                 <div className="body">{p.description.split(/\n\n+/).map((para, i) => <p key={i}>{para}</p>)}</div>
               </details>
             )}
-            {p.usage && (
+            {p.usage && !steps && (
               <details>
                 <summary>Nasıl kullanılır?</summary>
                 <div className="body"><p>{p.usage}</p></div>
@@ -96,6 +106,32 @@ export default async function UrunSayfasi({ params }: { params: Params }) {
           )}
         </div>
       </div>
+
+      {steps && (
+        <section className="band-tight" aria-labelledby="kullanim-baslik">
+          <div className="wrap">
+            <div className="band-head"><h2 id="kullanim-baslik">Nasıl kullanılır?</h2></div>
+            <UsageSteps steps={steps} />
+          </div>
+        </section>
+      )}
+
+      {(photos || demoSlider) && (
+        <section className="band-tight" aria-labelledby="once-sonra-baslik">
+          <div className="wrap">
+            <div className="band-head">
+              <h2 id="once-sonra-baslik">Önce ve sonra</h2>
+              <p className="muted">Farkı görmek için çizgiyi sürükle.</p>
+            </div>
+            <BeforeAfter
+              label="Önce ve sonra karşılaştırması"
+              before={photos ? <Image src={photos.before} alt={`${photos.alt}, temizlikten önce`} fill sizes="(max-width: 1000px) 100vw, 960px" /> : <SurfaceArt dirty />}
+              after={photos ? <Image src={photos.after} alt={`${photos.alt}, temizlikten sonra`} fill sizes="(max-width: 1000px) 100vw, 960px" /> : <SurfaceArt dirty={false} />}
+            />
+            {demoSlider && <p className="ba-note">Örnek çizim. Gerçek fotoğraflar eklenene kadar canlı sitede görünmez.</p>}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="band" aria-labelledby="birlikte-baslik">
