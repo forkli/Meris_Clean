@@ -33,6 +33,9 @@ export function usageSteps(usage: string | null): UsageStep[] | null {
  */
 export const BEFORE_AFTER: Record<string, { before: string; after: string; alt: string }> = {};
 
+/** Ürün için adım animasyonu ya da sulandırma rehberi çıkarılabiliyor mu? */
+export const hasGuide = (usage: string | null) => !!(usageSteps(usage) || mixGuide(usage));
+
 export type MixCase = {
   /** Nerede: "Cam ve aynada" */
   where: string;

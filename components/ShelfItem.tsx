@@ -5,7 +5,8 @@ import { formatTL } from "@/lib/shared";
 
 export function ShelfItem({ p, priority = false }: { p: ProductCard; priority?: boolean }) {
   return (
-    <Link href={`/urun/${p.slug}`} className="shelf-item" style={{ ["--item" as string]: p.color }}>
+    <div className="shelf-item" style={{ ["--item" as string]: p.color }}>
+      <Link href={`/urun/${p.slug}`} className="shelf-link">
       <div className="shelf-stage">
         <Image src={p.image} alt={p.name} width={360} height={480} sizes="(max-width: 640px) 60vw, 280px" priority={priority} />
       </div>
@@ -17,6 +18,8 @@ export function ShelfItem({ p, priority = false }: { p: ProductCard; priority?: 
           {p.labels.length > 0 && <span className="muted" style={{ fontWeight: 400 }}> · {p.labels.join(" / ")}</span>}
         </span>
       </div>
-    </Link>
+      </Link>
+      {p.hasGuide && <Link href={`/nasil-kullanilir#${p.slug}`} className="link shelf-guide">Nasıl kullanılır?</Link>}
+    </div>
   );
 }

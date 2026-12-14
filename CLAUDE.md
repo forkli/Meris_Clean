@@ -9,7 +9,7 @@ Prolinex doğal temizlik ürünlerinin Türkiye distribütörü Meris Group'un s
 
 ## Klasörler
 ```
-app/(vitrin)/        Müşterinin gördüğü site: ana sayfa, /urunler, /urun/[slug], /paket/[slug], /odeme, yasal sayfalar
+app/(vitrin)/        Müşterinin gördüğü site: ana sayfa, /urunler, /urun/[slug], /paket/[slug], /nasil-kullanilir, /odeme, yasal sayfalar
 app/panel/           Yönetim paneli (/panel). Giriş: Supabase Auth + `admins` tablosu
 app/api/odeme/       iyzico: baslat (sepet → ödeme sayfası), sonuc (iyzico dönüşü, ödeme doğrulama)
 components/          FogHero (buğu efekti), SurfacePicker, sepet (cart/), ürün satın alma kutusu

@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/urunler?yuzey=banyo", label: "Banyo" },
   { href: "/urunler?yuzey=arac", label: "Araç" },
   { href: "/paket/dortlu-mix", label: "Paket" },
+  { href: "/nasil-kullanilir", label: "Nasıl kullanılır" },
 ];
 
 export function Header() {

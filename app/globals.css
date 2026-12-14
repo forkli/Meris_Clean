@@ -236,7 +236,9 @@ p { text-wrap: pretty; }
   overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
-.shelf-item { scroll-snap-align: start; text-decoration: none; display: flex; flex-direction: column; }
+.shelf-item { scroll-snap-align: start; display: flex; flex-direction: column; }
+.shelf-link { text-decoration: none; display: flex; flex-direction: column; }
+.shelf-guide { align-self: flex-start; margin-top: 6px; padding: 6px 0; font-size: 14px; }
 .shelf-stage {
   position: relative; aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center;
   border-bottom: 2px solid var(--petrol); padding: 18px 12px 0;
@@ -373,6 +375,18 @@ p { text-wrap: pretty; }
 .mix-list button[aria-pressed="true"] { color: var(--petrol); }
 .mix-list button[aria-pressed="true"]::after { width: 100%; }
 @media (max-width: 860px) { .usage { grid-template-columns: 1fr; } }
+
+/* ─── Nasıl kullanılır sayfası ──────────────────────────────── */
+.guide { padding-block: clamp(40px, 6vw, 80px); border-top: 1px solid var(--mist); }
+.guide-head { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); margin-bottom: clamp(24px, 3vw, 40px); }
+.guide-head img { flex: 0 0 auto; width: auto; height: 96px; }
+.guide-head > div { flex: 1; min-width: 0; }
+.guide-head p { margin-top: 6px; max-width: 52ch; }
+@media (max-width: 640px) {
+  .guide-head { flex-wrap: wrap; }
+  .guide-head img { height: 72px; }
+  .guide-head .btn { width: 100%; }
+}
 
 /* ─── Önce / sonra ──────────────────────────────────────────── */
 .ba {
